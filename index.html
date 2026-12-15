@@ -9,75 +9,113 @@
 </head>
 <body>
 
-    <div class="bg-overlay"></div>
+    <div class="bg-mesh"></div>
 
     <div class="container">
-        <!-- Header with Logo & Title -->
+        <!-- Header -->
         <header>
-            <img src="IMG_4548.jpeg" alt="My Love" class="top-logo">
-            <h1>💝 မောင့်ရဲ့ချစ်မိန်းမလေး<br><span>ဆရာမလေး အေးမြတ်သန္တာစိုး</span></h1>
-            <p>ပင်ပန်းနေတဲ့အချိန် ဒီကို ဝင်ကြည့်လိုက်ပါနော်</p>
+            <div class="avatar-wrapper">
+                <img src="IMG_4548.jpeg" alt="My Love" class="top-logo">
+            </div>
+            <h1>မောင့်ရဲ့ချစ်မိန်းမလေး<br><span>ဆရာမလေး အေးမြတ်သန္တာစိုး</span></h1>
+            <p class="subtitle">ပင်ပန်းနေတဲ့အချိန် ဒီကို ဝင်ကြည့်လိုက်ပါနော် 💜</p>
         </header>
 
-        <!-- Emergency Contact / Call Message -->
+        <!-- Emergency Contact -->
         <section class="card emergency-card">
-            <h2>🚨 ပင်ပန်းလာပြီလား?</h2>
+            <div class="card-header">
+                <span class="badge">SOS</span>
+                <h2>ပင်ပန်းလာပြီလား?</h2>
+            </div>
             <p>စိတ်ညစ်လာရင်၊ ငိုချင်လာရင်၊ အားလုံးကို ရပ်ပြီး မောင့်ကို ဆက်သွယ်လိုက်ပါ။</p>
             <div class="emergency-buttons">
-                <a href="tel:+959774003879" class="emergency-btn call-btn">📞 ဖုန်းခေါ်မယ်</a>
-                <a href="https://t.me/zmh1732025" target="_blank" class="emergency-btn tg-btn">💬 Telegram မှာ စာပို့မယ်</a>
-                <a href="sms:+959774003879" class="emergency-btn sms-btn">✉️ SMS ပို့မယ်</a>
+                <a href="tel:+959774003879" class="action-btn call-btn">
+                    <span class="icon">📞</span>
+                    <div class="btn-text">
+                        <span class="title">ဖုန်းခေါ်မယ်</span>
+                        <span class="sub">+95 9 774 003 879</span>
+                    </div>
+                </a>
+                <a href="https://t.me/zmh1732025" target="_blank" class="action-btn tg-btn">
+                    <span class="icon">💬</span>
+                    <div class="btn-text">
+                        <span class="title">Telegram မှာ စာပို့မယ်</span>
+                        <span class="sub">@zmh1732025</span>
+                    </div>
+                </a>
+                <a href="sms:+959774003879" class="action-btn sms-btn">
+                    <span class="icon">✉️</span>
+                    <div class="btn-text">
+                        <span class="title">SMS ပို့မယ်</span>
+                        <span class="sub">တိုက်ရိုက် မက်ဆေ့ချ်ပို့ရန်</span>
+                    </div>
+                </a>
             </div>
         </section>
 
         <!-- Motivation -->
         <section class="card motivation-card">
-            <h2>💌 အားပေးစကား</h2>
+            <div class="card-header">
+                <span class="badge badge-pink">LOVE</span>
+                <h2>အားပေးစကား</h2>
+            </div>
             <p id="motivationText">ဒီနေ့တော့ ချောချောမွေ့မွေ့ ဖြတ်သန်းနိုင်ပါစေနော်။</p>
-            <button id="newMotivationBtn">✨ နောက်တစ်ခု ကြည့်မယ်</button>
+            <button id="newMotivationBtn" class="btn-primary">✨ နောက်တစ်ခု ကြည့်မယ်</button>
         </section>
 
         <!-- Daily Routine & Alarm -->
         <section class="card">
-            <h2>⏰ နေ့စဉ်အချိန်ဇယား (Alarm)</h2>
+            <div class="card-header">
+                <span class="badge badge-cyan">TIMELINE</span>
+                <h2>နေ့စဉ်အချိန်ဇယား</h2>
+            </div>
             <ul class="routine-list" id="routineList">
-                <li data-time="05:30">🌅 05:30 - အိပ်ရာထ</li>
-                <li data-time="06:00">🧹 06:00 - သန့်ရှင်းရေး</li>
-                <li data-time="07:00">🍽️ 07:00 - မနက်စာ</li>
-                <li data-time="08:20">🚶‍♀️ 08:20 - စာသင်ဆောင်သို့</li>
-                <li data-time="09:00">📚 09:00 - စာစသင်</li>
-                <li data-time="12:00">🍛 12:00 - ထမင်းစားချိန်</li>
-                <li data-time="13:00">📖 13:00 - စာပြန်စသင်</li>
-                <li data-time="16:00">🏠 16:00 - အဆောင်ပြန်လာ / ထမင်းစား</li>
-                <li data-time="19:00">🌙 19:00 - Night Study</li>
-                <li data-time="21:00">😴 21:00 - အိပ်ရာ</li>
+                <li data-time="05:30"><span>05:30</span> 🌅 အိပ်ရာထ</li>
+                <li data-time="06:00"><span>06:00</span> 🧹 သန့်ရှင်းရေး</li>
+                <li data-time="07:00"><span>07:00</span> 🍽️ မနက်စာ</li>
+                <li data-time="08:20"><span>08:20</span> 🚶‍♀️ စာသင်ဆောင်သို့</li>
+                <li data-time="09:00"><span>09:00</span> 📚 စာစသင်</li>
+                <li data-time="12:00"><span>12:00</span> 🍛 ထမင်းစားချိန်</li>
+                <li data-time="13:00"><span>13:00</span> 📖 စာပြန်စသင်</li>
+                <li data-time="16:00"><span>16:00</span> 🏠 အဆောင်ပြန်လာ / ထမင်းစား</li>
+                <li data-time="19:00"><span>19:00</span> 🌙 Night Study</li>
+                <li data-time="21:00"><span>21:00</span> 😴 အိပ်ရာ</li>
             </ul>
-            <button id="enableAlarmBtn">🔔 Alarm ဖွင့်မယ်</button>
+            <button id="enableAlarmBtn" class="btn-glass">🔔 Alarm ဖွင့်မယ်</button>
             <p id="alarmStatus" class="status"></p>
         </section>
 
-        <!-- Art & Philosophy Tips -->
+        <!-- Art & Philosophy -->
         <section class="card">
-            <h2>🎨 ပန်းချီ & 🧠 ဖလော်ဆော်ဖီ အကြံပြုချက်</h2>
+            <div class="card-header">
+                <span class="badge badge-orange">STUDY</span>
+                <h2>ပန်းချီ & ဖလော်ဆော်ဖီ</h2>
+            </div>
             <p id="artPhilosophyTip">နေ့စဉ် အကြံပြုချက်များ...</p>
-            <button id="newTipBtn">🔄 အကြံပြုချက်အသစ်</button>
+            <button id="newTipBtn" class="btn-glass">🔄 အကြံပြုချက်အသစ်</button>
         </section>
 
         <!-- Notes -->
         <section class="card">
-            <h2>📝 မှတ်စု</h2>
-            <textarea id="notesArea" rows="5" placeholder="ဒီနေ့ သင်ခဲ့ရတာတွေ ဒီမှာ ရေးမှတ်ထားပါ..."></textarea>
-            <button id="saveNotesBtn">💾 သိမ်းမယ်</button>
+            <div class="card-header">
+                <span class="badge badge-cyan">NOTES</span>
+                <h2>မှတ်စု</h2>
+            </div>
+            <textarea id="notesArea" rows="4" placeholder="ဒီနေ့ သင်ခဲ့ရတာတွေ ဒီမှာ ရေးမှတ်ထားပါ..."></textarea>
+            <button id="saveNotesBtn" class="btn-primary">💾 သိမ်းမယ်</button>
             <p id="notesStatus" class="status"></p>
         </section>
 
-        <!-- Pomodoro Timer -->
+        <!-- Pomodoro -->
         <section class="card">
-            <h2>⏱️ အာရုံစိုက် အချိန် (Pomodoro)</h2>
+            <div class="card-header">
+                <span class="badge badge-cyan">FOCUS</span>
+                <h2>အာရုံစိုက် အချိန်</h2>
+            </div>
             <div id="timerDisplay" class="timer">25:00</div>
             <div class="timer-buttons">
-                <button id="startTimerBtn">▶️ စမယ်</button>
-                <button id="resetTimerBtn">🔄 ပြန်စမယ်</button>
+                <button id="startTimerBtn" class="btn-primary">▶️ စမယ်</button>
+                <button id="resetTimerBtn" class="btn-glass">🔄 ပြန်စမယ်</button>
             </div>
         </section>
     </div>
