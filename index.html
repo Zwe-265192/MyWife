@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အေးမြတ်သန္တာစိုး 💝</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>💝 အေးမြတ်သန္တာစိုးအတွက်</h1>
+            <p>ပင်ပန်းနေတဲ့အချိန် ဒီကို ဝင်ကြည့်လိုက်ပါနော်</p>
+        </header>
+
+        <!-- Emergency Contact / Call Message -->
+        <section class="card emergency-card">
+            <h2>🚨 ပင်ပန်းလာပြီလား?</h2>
+            <p>စိတ်ညစ်လာရင်၊ ငိုချင်လာရင်၊ အားလုံးကို ရပ်ပြီး ငါ့ကို ဆက်သွယ်လိုက်ပါ။</p>
+            <div class="emergency-buttons">
+                <a href="tel:+959774003879" class="emergency-btn call-btn">📞 ဖုန်းခေါ်မယ်</a>
+                <a href="https://t.me/zmh1732025" target="_blank" class="emergency-btn tg-btn">💬 Telegram မှာ စာပို့မယ်</a>
+                <a href="sms:+959774003879" class="emergency-btn sms-btn">✉️ SMS ပို့မယ်</a>
+            </div>
+        </section>
+
+        <!-- Motivation -->
+        <section class="card motivation-card">
+            <h2>💌 အားပေးစကား</h2>
+            <p id="motivationText">ဒီနေ့တော့ ချောချောမွေ့မွေ့ ဖြတ်သန်းနိုင်ပါစေနော်။</p>
+            <button id="newMotivationBtn">✨ နောက်တစ်ခု ကြည့်မယ်</button>
+        </section>
+
+        <!-- Daily Routine & Alarm -->
+        <section class="card">
+            <h2>⏰ နေ့စဉ်အချိန်ဇယား (Alarm)</h2>
+            <ul class="routine-list" id="routineList">
+                <li data-time="05:30">🌅 05:30 - အိပ်ရာထ</li>
+                <li data-time="06:00">🧹 06:00 - သန့်ရှင်းရေး</li>
+                <li data-time="07:00">🍽️ 07:00 - မနက်စာ</li>
+                <li data-time="08:20">🚶‍♀️ 08:20 - စာသင်ဆောင်သို့</li>
+                <li data-time="09:00">📚 09:00 - စာစသင်</li>
+                <li data-time="12:00">🍛 12:00 - ထမင်းစားချိန်</li>
+                <li data-time="13:00">📖 13:00 - စာပြန်စသင်</li>
+                <li data-time="16:00">🏠 16:00 - အဆောင်ပြန်လာ / ထမင်းစား</li>
+                <li data-time="19:00">🌙 19:00 - Night Study</li>
+                <li data-time="21:00">😴 21:00 - အိပ်ရာ</li>
+            </ul>
+            <button id="enableAlarmBtn">🔔 Alarm ဖွင့်မယ်</button>
+            <p id="alarmStatus" class="status"></p>
+        </section>
+
+        <!-- Art & Philosophy Tips -->
+        <section class="card">
+            <h2>🎨 ပန်းချီ & 🧠 ဖလော်ဆော်ဖီ အကြံပြုချက်</h2>
+            <p id="artPhilosophyTip">နေ့စဉ် အကြံပြုချက်များ...</p>
+            <button id="newTipBtn">🔄 အကြံပြုချက်အသစ်</button>
+        </section>
+
+        <!-- Notes -->
+        <section class="card">
+            <h2>📝 မှတ်စု</h2>
+            <textarea id="notesArea" rows="5" placeholder="ဒီနေ့ သင်ခဲ့ရတာတွေ ဒီမှာ ရေးမှတ်ထားပါ..."></textarea>
+            <button id="saveNotesBtn">💾 သိမ်းမယ်</button>
+            <p id="notesStatus" class="status"></p>
+        </section>
+
+        <!-- Pomodoro Timer -->
+        <section class="card">
+            <h2>⏱️ အာရုံစိုက် အချိန် (Pomodoro)</h2>
+            <div id="timerDisplay" class="timer">25:00</div>
+            <div class="timer-buttons">
+                <button id="startTimerBtn">▶️ စမယ်</button>
+                <button id="resetTimerBtn">🔄 ပြန်စမယ်</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
