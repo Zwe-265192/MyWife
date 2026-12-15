@@ -1,13 +1,43 @@
-// 1. Motivation Messages (မင်းရဲ့ အားပေးစကားတွေကို ဒီမှာ ပြင်ထည့်ပါ)
+// 1. Generate Floating Hearts
+const heartsBg = document.getElementById("heartsBg");
+const heartEmojis = ["💖", "💕", "💗", "💝", "💘", "🌸"];
+
+function createFloatingHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 8 + 8) + "s";
+    heart.style.fontSize = (Math.random() * 14 + 14) + "px";
+    heartsBg.appendChild(heart);
+    setTimeout(() => heart.remove(), 16000);
+}
+setInterval(createFloatingHeart, 1200);
+
+// 2. Typing Animation
+const typingText = document.getElementById("typingText");
+const typedMessage = "မောင့်ချစ်တဲ့ ချစ်အေးဇနီးလေးမြတ်သန္တာစိုးရေ... မင်းက မောင့်ရဲ့ အဖိုးတန် ရတနာတစ်ပါပါးပါ 💝";
+let typeIndex = 0;
+
+function typeWriter() {
+    if (typeIndex < typedMessage.length) {
+        typingText.textContent += typedMessage.charAt(typeIndex);
+        typeIndex++;
+        setTimeout(typeWriter, 80);
+    }
+}
+typeWriter();
+
+// 3. Motivations
 const motivations = [
-    "အေးမြတ်သန္တာစိုးရေ၊ စာတွေနဲ့ နပန်းလုံးနေရတာ ငါသိတယ်။ ဒါပေမယ့် မင်းက တော်တော်လေး ကြိုးစားနေတာပါ။",
+    "မောင်မိန်းမလေးရေ၊ စာတွေနဲ့ နပန်းလုံးနေရတာ မောင်သိတယ်။ ဒါပေမယ့် မင်းက တော်တော်လေး ကြိုးစားနေတာပါ။",
     "ပန်းချီနဲ့ ဖလော်ဆော်ဖီ အားနည်းနေတယ်ဆိုတာ ပြဿနာမဟုတ်ဘူး။ တစ်ဆင့်ချင်း လေ့လာသွားရအောင်။",
-    "စိတ်ညစ်လာရင် ခဏရပ်ပြီး အသက်ပြင်းပြင်းရှုလိုက်ပါ။ ငါ အမြဲ ဘေးနားမှာ ရှိပါတယ်။",
-    "မင်းက ငါ့အတွက် အရေးကြီးဆုံးပါ။ သင်တန်းထွက်ပြေးချင်စိတ်ပေါက်လာရင်တောင် ငါ့ကို လာပြောဦး။",
+    "စိတ်ညစ်လာရင် ခဏရပ်ပြီး အသက်ပြင်းပြင်းရှုလိုက်ပါ။ မောင် အမြဲ ဘေးနားမှာ ရှိပါတယ်။",
+    "မိန်းမက မောင့်အတွက် အရေးကြီးဆုံးပါ။ သင်တန်းထွက်ပြေးချင်စိတ်ပေါက်လာရင်တောင် မောင့်ကို လာပြောဦး။",
     "အစားအသောက် မှန်မှန်စားပါဦး။ ကျန်းမာရေးက ပထမဆုံးပါ။",
-    "မင်း ပင်ပန်းနေတာကို မြင်ရတာ ငါလည်း စိတ်မကောင်းဘူး။ ဒါပေမယ့် မင်း လုပ်နိုင်ပါတယ်။",
+    "မိန်းမ ပင်ပန်းနေတာကို မြင်ရတာ မောင်လည်း စိတ်မကောင်းဘူး။ ဒါပေမယ့် မင်း လုပ်နိုင်ပါတယ်။",
     "တစ်နေ့ချင်း ဖြတ်သန်းရအောင်။ မနက်ဖန်အတွက် စိတ်မပူပါနဲ့။",
-    "မင်း ရဲ့ ကြိုးစားမှုကို ငါ တကယ်ကို ဂုဏ်ယူပါတယ်။"
+    "မိန်းမ ရဲ့ ကြိုးစားမှုကို မောင် တကယ်ကို ဂုဏ်ယူပါတယ်။"
 ];
 
 const motivationText = document.getElementById("motivationText");
@@ -19,7 +49,7 @@ function showRandomMotivation() {
 }
 newMotivationBtn.addEventListener("click", showRandomMotivation);
 
-// 2. Art & Philosophy Tips
+// 4. Art & Philosophy Tips
 const artPhilosophyTips = [
     "🎨 ပန်းချီ: မျဉ်းဖြောင့်ဆွဲတဲ့အခါ လက်ကို မတုန်အောင် အသက်ကို ထိန်းပြီး ဖြည်းဖြည်းဆွဲပါ။",
     "🧠 ဖလော်ဆော်ဖီ: 'ငါ ဘာကြောင့် ဒီလိုတွေးနေတာလဲ?' လို့ ကိုယ့်ကိုယ်ကို မေးကြည့်ပါ။",
@@ -39,7 +69,7 @@ function showRandomTip() {
 newTipBtn.addEventListener("click", showRandomTip);
 showRandomTip();
 
-// 3. Daily Routine Active Highlight
+// 5. Routine Highlight
 function updateRoutineHighlight() {
     const now = new Date();
     const currentMinutes = now.getHours() * 60 + now.getMinutes();
@@ -49,14 +79,12 @@ function updateRoutineHighlight() {
         const timeStr = item.getAttribute("data-time");
         const [h, m] = timeStr.split(":").map(Number);
         const itemMinutes = h * 60 + m;
-
         const nextItem = items[index + 1];
         let nextMinutes = 24 * 60;
         if (nextItem) {
             const [nh, nm] = nextItem.getAttribute("data-time").split(":").map(Number);
             nextMinutes = nh * 60 + nm;
         }
-
         if (currentMinutes >= itemMinutes && currentMinutes < nextMinutes) {
             item.classList.add("active");
         } else {
@@ -67,7 +95,7 @@ function updateRoutineHighlight() {
 setInterval(updateRoutineHighlight, 60000);
 updateRoutineHighlight();
 
-// 4. Alarm Enable (Notifications)
+// 6. Alarm Notifications
 const enableAlarmBtn = document.getElementById("enableAlarmBtn");
 const alarmStatus = document.getElementById("alarmStatus");
 
@@ -88,25 +116,21 @@ enableAlarmBtn.addEventListener("click", async () => {
 function scheduleNotifications() {
     const now = new Date();
     const items = document.querySelectorAll("#routineList li");
-
     items.forEach(item => {
         const timeStr = item.getAttribute("data-time");
         const [h, m] = timeStr.split(":").map(Number);
         const target = new Date();
         target.setHours(h, m, 0, 0);
-
         if (target > now) {
             const diff = target - now;
             setTimeout(() => {
-                new Notification("⏰ အချိန်တန်ပါပြီ", {
-                    body: item.textContent,
-                });
+                new Notification("⏰ အချိန်တန်ပါပြီ", { body: item.textContent });
             }, diff);
         }
     });
 }
 
-// 5. Notes
+// 7. Notes
 const notesArea = document.getElementById("notesArea");
 const saveNotesBtn = document.getElementById("saveNotesBtn");
 const notesStatus = document.getElementById("notesStatus");
@@ -118,7 +142,7 @@ saveNotesBtn.addEventListener("click", () => {
     setTimeout(() => notesStatus.textContent = "", 2000);
 });
 
-// 6. Pomodoro Timer
+// 8. Pomodoro Timer
 let timeLeft = 25 * 60;
 let timerInterval = null;
 const timerDisplay = document.getElementById("timerDisplay");
@@ -140,7 +164,7 @@ startTimerBtn.addEventListener("click", () => {
         } else {
             clearInterval(timerInterval);
             timerInterval = null;
-            alert("အနားယူချိန် ရောက်ပါပြီ! ၅ မိနစ် အနားယူပါ။");
+            alert("မောင် စောင့်နေတယ်နော်၊ အနားယူဦး 💝");
         }
     }, 1000);
 });
@@ -153,3 +177,14 @@ resetTimerBtn.addEventListener("click", () => {
 });
 
 updateTimerDisplay();
+
+// 9. Heart Burst Animation on click
+document.querySelectorAll(".heart-burst-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+        for (let i = 0; i < 8; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("burst-heart");
+            heart.textContent = "💖";
+            const rect = btn.getBoundingClientRect();
+            heart.style.left = (rect.left + rect.width / 2) + "px";
+            heart.style.top = (rect.top + rect.height / 2) + "px";
