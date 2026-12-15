@@ -1,6 +1,6 @@
-// 1. Generate Floating Hearts
+// 1. Floating Cyan Hearts
 const heartsBg = document.getElementById("heartsBg");
-const heartEmojis = ["💖", "💕", "💗", "💝", "💘", "🌸"];
+const heartEmojis = ["💙", "🩵", "💎", "✨", "🌊"];
 
 function createFloatingHeart() {
     const heart = document.createElement("div");
@@ -16,7 +16,7 @@ setInterval(createFloatingHeart, 1200);
 
 // 2. Typing Animation
 const typingText = document.getElementById("typingText");
-const typedMessage = "မောင့်ချစ်တဲ့ ချစ်အေးဇနီးလေးမြတ်သန္တာစိုးရေ... မင်းက မောင့်ရဲ့ အဖိုးတန် ရတနာတစ်ပါပါးပါ 💝";
+const typedMessage = "မောင့်ချစ်တဲ့ အေးမြတ်သန္တာစိုးရေ... မင်းက မောင့်ရဲ့ အဖိုးတန် ရတနာပါ 💙";
 let typeIndex = 0;
 
 function typeWriter() {
@@ -30,14 +30,14 @@ typeWriter();
 
 // 3. Motivations
 const motivations = [
-    "မောင်မိန်းမလေးရေ၊ စာတွေနဲ့ နပန်းလုံးနေရတာ မောင်သိတယ်။ ဒါပေမယ့် မင်းက တော်တော်လေး ကြိုးစားနေတာပါ။",
+    "အေးမြတ်သန္တာစိုးရေ၊ စာတွေနဲ့ နပန်းလုံးနေရတာ မောင်သိတယ်။ ဒါပေမယ့် မင်းက တော်တော်လေး ကြိုးစားနေတာပါ။",
     "ပန်းချီနဲ့ ဖလော်ဆော်ဖီ အားနည်းနေတယ်ဆိုတာ ပြဿနာမဟုတ်ဘူး။ တစ်ဆင့်ချင်း လေ့လာသွားရအောင်။",
     "စိတ်ညစ်လာရင် ခဏရပ်ပြီး အသက်ပြင်းပြင်းရှုလိုက်ပါ။ မောင် အမြဲ ဘေးနားမှာ ရှိပါတယ်။",
-    "မိန်းမက မောင့်အတွက် အရေးကြီးဆုံးပါ။ သင်တန်းထွက်ပြေးချင်စိတ်ပေါက်လာရင်တောင် မောင့်ကို လာပြောဦး။",
+    "မင်းက မောင့်အတွက် အရေးကြီးဆုံးပါ။ သင်တန်းထွက်ပြေးချင်စိတ်ပေါက်လာရင်တောင် မောင့်ကို လာပြောဦး။",
     "အစားအသောက် မှန်မှန်စားပါဦး။ ကျန်းမာရေးက ပထမဆုံးပါ။",
-    "မိန်းမ ပင်ပန်းနေတာကို မြင်ရတာ မောင်လည်း စိတ်မကောင်းဘူး။ ဒါပေမယ့် မင်း လုပ်နိုင်ပါတယ်။",
+    "မင်း ပင်ပန်းနေတာကို မြင်ရတာ မောင်လည်း စိတ်မကောင်းဘူး။ ဒါပေမယ့် မင်း လုပ်နိုင်ပါတယ်။",
     "တစ်နေ့ချင်း ဖြတ်သန်းရအောင်။ မနက်ဖန်အတွက် စိတ်မပူပါနဲ့။",
-    "မိန်းမ ရဲ့ ကြိုးစားမှုကို မောင် တကယ်ကို ဂုဏ်ယူပါတယ်။"
+    "မင်း ရဲ့ ကြိုးစားမှုကို မောင် တကယ်ကို ဂုဏ်ယူပါတယ်။"
 ];
 
 const motivationText = document.getElementById("motivationText");
@@ -164,7 +164,7 @@ startTimerBtn.addEventListener("click", () => {
         } else {
             clearInterval(timerInterval);
             timerInterval = null;
-            alert("မောင် စောင့်နေတယ်နော်၊ အနားယူဦး 💝");
+            alert("မောင် စောင့်နေတယ်နော်၊ အနားယူဦး 💙");
         }
     }, 1000);
 });
@@ -178,13 +178,20 @@ resetTimerBtn.addEventListener("click", () => {
 
 updateTimerDisplay();
 
-// 9. Heart Burst Animation on click
+// 9. Heart Burst Animation
 document.querySelectorAll(".heart-burst-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
         for (let i = 0; i < 8; i++) {
             const heart = document.createElement("div");
             heart.classList.add("burst-heart");
-            heart.textContent = "💖";
+            heart.textContent = "💙";
             const rect = btn.getBoundingClientRect();
             heart.style.left = (rect.left + rect.width / 2) + "px";
             heart.style.top = (rect.top + rect.height / 2) + "px";
+            heart.style.setProperty("--tx", (Math.random() * 160 - 80) + "px");
+            heart.style.setProperty("--ty", (Math.random() * -160 - 20) + "px");
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+        }
+    });
+});
