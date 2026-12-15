@@ -6,15 +6,15 @@
 }
 
 body {
-    background: #120714;
-    color: #fff5f8;
+    background: #050505;
+    color: #ffffff;
     padding: 30px 18px 70px;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
 }
 
-/* Background Image + Dreamy Overlay */
+/* Background Image Blur + Studio Overlay */
 body::before {
     content: "";
     position: fixed;
@@ -22,7 +22,7 @@ body::before {
     background-image: url('IMG_4548.jpeg');
     background-size: cover;
     background-position: center;
-    filter: blur(18px) brightness(0.25) saturate(1.2);
+    filter: blur(20px) brightness(0.2) saturate(1.1);
     z-index: -2;
 }
 
@@ -31,14 +31,14 @@ body::after {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 20% 20%, rgba(255, 107, 157, 0.25), transparent 50%),
-        radial-gradient(circle at 80% 30%, rgba(162, 89, 255, 0.20), transparent 50%),
-        radial-gradient(circle at 50% 90%, rgba(255, 184, 184, 0.18), transparent 50%);
+        radial-gradient(circle at 20% 20%, rgba(0, 210, 211, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(0, 150, 255, 0.15), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(0, 210, 211, 0.12), transparent 50%);
     z-index: -1;
     pointer-events: none;
 }
 
-/* Floating Hearts */
+/* Floating Cyan Hearts */
 .hearts-bg {
     position: fixed;
     inset: 0;
@@ -50,12 +50,12 @@ body::after {
     position: absolute;
     bottom: -50px;
     font-size: 20px;
-    opacity: 0.6;
+    opacity: 0.5;
     animation: floatUp linear infinite;
 }
 @keyframes floatUp {
     0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-    20% { opacity: 0.7; }
+    20% { opacity: 0.6; }
     100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
@@ -66,13 +66,13 @@ body::after {
     z-index: 2;
 }
 
-/* Header & Couple Heart Frame */
+/* Header & Couple Frame */
 header {
     text-align: center;
     margin-bottom: 35px;
 }
 
-.heart-frame {
+.couple-frame {
     width: 150px;
     height: 150px;
     margin: 0 auto 18px;
@@ -80,14 +80,14 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    background: linear-gradient(135deg, #00d2d3, #0088cc);
     border-radius: 50%;
     padding: 5px;
-    box-shadow: 0 0 40px rgba(255, 107, 157, 0.55);
+    box-shadow: 0 0 40px rgba(0, 210, 211, 0.45);
     animation: pulseHeart 2.5s ease-in-out infinite;
 }
-.heart-frame::before {
-    content: "❤️";
+.couple-frame::before {
+    content: "💙";
     position: absolute;
     font-size: 18px;
     top: -6px;
@@ -100,12 +100,12 @@ header {
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid #120714;
+    border: 3px solid #050505;
 }
 
 @keyframes pulseHeart {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(255, 107, 157, 0.55); }
-    50% { transform: scale(1.05); box-shadow: 0 0 55px rgba(255, 107, 157, 0.8); }
+    0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(0, 210, 211, 0.45); }
+    50% { transform: scale(1.05); box-shadow: 0 0 55px rgba(0, 210, 211, 0.75); }
 }
 @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -115,13 +115,13 @@ header {
 .main-title {
     font-family: 'Dancing Script', cursive;
     font-size: 32px;
-    color: #ff8fab;
-    text-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+    color: #00d2d3;
+    text-shadow: 0 0 15px rgba(0, 210, 211, 0.5);
 }
 
 .sub-title {
     font-size: 20px;
-    color: #ffd1e0;
+    color: #e0f7f8;
     font-weight: 700;
     margin-top: 6px;
 }
@@ -129,7 +129,7 @@ header {
 .typing-text {
     margin-top: 14px;
     font-size: 14px;
-    color: #ffb8b8;
+    color: #8be9ec;
     min-height: 22px;
     font-style: italic;
     padding: 0 10px;
@@ -137,18 +137,18 @@ header {
 
 /* Cards */
 .card {
-    background: rgba(30, 15, 35, 0.72);
+    background: rgba(18, 18, 22, 0.78);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-radius: 24px;
     padding: 24px;
     margin-bottom: 22px;
-    border: 1px solid rgba(255, 107, 157, 0.2);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(0, 210, 211, 0.18);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
 .card:hover {
-    border-color: rgba(255, 107, 157, 0.45);
+    border-color: rgba(0, 210, 211, 0.45);
 }
 
 .card-header {
@@ -160,7 +160,7 @@ header {
 .card h2 {
     font-size: 17px;
     font-weight: 700;
-    color: #fff0f5;
+    color: #ffffff;
 }
 
 .badge {
@@ -170,30 +170,20 @@ header {
     border-radius: 8px;
     letter-spacing: 1px;
 }
-.badge-pink {
-    background: rgba(255, 107, 157, 0.2);
-    color: #ff8fab;
-    border: 1px solid rgba(255, 107, 157, 0.5);
-}
 .badge-cyan {
-    background: rgba(162, 89, 255, 0.2);
-    color: #d8b4fe;
-    border: 1px solid rgba(162, 89, 255, 0.5);
-}
-.badge-orange {
-    background: rgba(255, 184, 184, 0.2);
-    color: #ffb8b8;
-    border: 1px solid rgba(255, 184, 184, 0.5);
+    background: rgba(0, 210, 211, 0.15);
+    color: #00d2d3;
+    border: 1px solid rgba(0, 210, 211, 0.45);
 }
 
 /* Emergency Buttons */
 .emergency-card {
-    border-color: rgba(255, 107, 157, 0.4);
-    box-shadow: 0 15px 45px rgba(255, 107, 157, 0.15);
+    border-color: rgba(0, 210, 211, 0.35);
+    box-shadow: 0 15px 45px rgba(0, 210, 211, 0.1);
 }
 .emergency-card p {
     font-size: 14px;
-    color: #f8d7e0;
+    color: #b0c4c5;
     line-height: 1.6;
     margin-bottom: 18px;
 }
@@ -224,7 +214,7 @@ header {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(0, 210, 211, 0.12);
 }
 .action-btn .btn-text {
     display: flex;
@@ -236,45 +226,45 @@ header {
 }
 .action-btn .sub {
     font-size: 12px;
-    opacity: 0.85;
+    opacity: 0.8;
     margin-top: 2px;
 }
 
 .call-btn {
-    background: linear-gradient(135deg, rgba(255, 107, 157, 0.28), rgba(214, 51, 132, 0.15));
-    border: 1px solid rgba(255, 107, 157, 0.55);
+    background: linear-gradient(135deg, rgba(0, 210, 211, 0.22), rgba(0, 136, 204, 0.12));
+    border: 1px solid rgba(0, 210, 211, 0.45);
 }
 .tg-btn {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(124, 58, 237, 0.15));
-    border: 1px solid rgba(168, 85, 247, 0.55);
+    background: linear-gradient(135deg, rgba(0, 136, 204, 0.22), rgba(0, 80, 160, 0.12));
+    border: 1px solid rgba(0, 136, 204, 0.45);
 }
 .sms-btn {
-    background: linear-gradient(135deg, rgba(255, 159, 67, 0.28), rgba(230, 126, 34, 0.15));
-    border: 1px solid rgba(255, 159, 67, 0.55);
+    background: linear-gradient(135deg, rgba(0, 180, 216, 0.22), rgba(0, 119, 182, 0.12));
+    border: 1px solid rgba(0, 180, 216, 0.45);
 }
 .action-btn:hover {
     transform: translateY(-3px) scale(1.01);
     filter: brightness(1.15);
 }
 
-/* Motivation Card */
+/* Motivation */
 .motivation-card {
-    background: linear-gradient(145deg, rgba(58, 20, 50, 0.8), rgba(28, 12, 35, 0.75));
-    border-color: rgba(255, 107, 157, 0.35);
+    background: linear-gradient(145deg, rgba(10, 30, 32, 0.82), rgba(10, 10, 15, 0.78));
+    border-color: rgba(0, 210, 211, 0.35);
 }
 #motivationText {
     font-size: 15px;
     line-height: 1.7;
-    color: #ffe4ec;
+    color: #e0f7f8;
     margin-bottom: 18px;
     padding-left: 12px;
-    border-left: 3px solid #ff6b9d;
+    border-left: 3px solid #00d2d3;
 }
 
 /* Buttons */
 .btn-primary {
-    background: linear-gradient(135deg, #ff6b9d, #a855f7);
-    color: #fff;
+    background: linear-gradient(135deg, #00d2d3, #0088cc);
+    color: #000;
     border: none;
     padding: 13px 24px;
     border-radius: 16px;
@@ -282,17 +272,17 @@ header {
     font-size: 14px;
     cursor: pointer;
     transition: 0.3s;
-    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 210, 211, 0.3);
 }
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.5);
+    box-shadow: 0 10px 28px rgba(0, 210, 211, 0.5);
 }
 
 .btn-glass {
-    background: rgba(255, 107, 157, 0.12);
-    color: #ffd1e0;
-    border: 1px solid rgba(255, 107, 157, 0.35);
+    background: rgba(0, 210, 211, 0.1);
+    color: #00d2d3;
+    border: 1px solid rgba(0, 210, 211, 0.35);
     padding: 12px 22px;
     border-radius: 16px;
     font-weight: 700;
@@ -301,8 +291,8 @@ header {
     transition: 0.3s;
 }
 .btn-glass:hover {
-    background: rgba(255, 107, 157, 0.25);
-    border-color: #ff8fab;
+    background: rgba(0, 210, 211, 0.22);
+    border-color: #00d2d3;
 }
 
 /* Routine List */
@@ -314,9 +304,9 @@ header {
     padding: 12px 14px;
     border-radius: 12px;
     font-size: 14px;
-    color: #d8b4c8;
+    color: #9ab8ba;
     margin-bottom: 8px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.02);
     border: 1px solid transparent;
     display: flex;
     gap: 12px;
@@ -325,16 +315,16 @@ header {
 }
 .routine-list li span {
     font-weight: 700;
-    color: #ff8fab;
+    color: #00d2d3;
     font-size: 13px;
     min-width: 45px;
 }
 .routine-list li.active {
-    background: rgba(255, 107, 157, 0.18);
-    border-color: rgba(255, 107, 157, 0.55);
+    background: rgba(0, 210, 211, 0.15);
+    border-color: rgba(0, 210, 211, 0.5);
     color: #fff;
     font-weight: 700;
-    box-shadow: 0 0 15px rgba(255, 107, 157, 0.2);
+    box-shadow: 0 0 15px rgba(0, 210, 211, 0.15);
 }
 
 /* Textarea */
@@ -342,8 +332,8 @@ textarea {
     width: 100%;
     padding: 14px;
     border-radius: 14px;
-    border: 1px solid rgba(255, 107, 157, 0.25);
-    background: rgba(18, 7, 20, 0.8);
+    border: 1px solid rgba(0, 210, 211, 0.2);
+    background: rgba(5, 5, 5, 0.8);
     color: #fff;
     font-size: 14px;
     outline: none;
@@ -351,8 +341,8 @@ textarea {
     resize: vertical;
 }
 textarea:focus {
-    border-color: #ff6b9d;
-    box-shadow: 0 0 15px rgba(255, 107, 157, 0.2);
+    border-color: #00d2d3;
+    box-shadow: 0 0 15px rgba(0, 210, 211, 0.2);
 }
 
 /* Timer */
@@ -360,7 +350,7 @@ textarea:focus {
     font-size: 56px;
     font-weight: 800;
     text-align: center;
-    background: linear-gradient(90deg, #ff8fab, #d8b4fe);
+    background: linear-gradient(90deg, #00d2d3, #0088cc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 10px 0 20px;
@@ -375,18 +365,18 @@ textarea:focus {
 
 .status {
     font-size: 13px;
-    color: #ff8fab;
+    color: #00d2d3;
     margin-top: 10px;
 }
 
 #artPhilosophyTip {
-    color: #f8d7e0;
+    color: #cde7e8;
     line-height: 1.7;
     margin-bottom: 16px;
     font-size: 14px;
 }
 
-/* Heart Burst Animation Elements */
+/* Heart Burst Animation */
 .burst-heart {
     position: fixed;
     pointer-events: none;
